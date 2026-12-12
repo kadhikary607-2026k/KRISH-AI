@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Krish AI — Unified Intelligence</title>
   <style>
     :root {
-      /* Light Theme (Claude-inspired) */
       --bg-main: #faf9f5;
       --bg-sidebar: #f0eee6;
       --bg-surface: #ffffff;
@@ -21,7 +20,6 @@
     }
 
     [data-theme="dark"] {
-      /* Dark Theme (Gemini + ChatGPT sleek) */
       --bg-main: #131314;
       --bg-sidebar: #1e1f20;
       --bg-surface: #1e1f20;
@@ -47,18 +45,16 @@
       background-color: var(--bg-main);
       color: var(--text-primary);
       overflow: hidden;
-      transition: background-color 0.25s, color 0.25s;
     }
 
-    /* Sidebar */
     .sidebar {
       width: 270px;
       background-color: var(--bg-sidebar);
       border-right: 1px solid var(--border);
       display: flex;
       flex-direction: column;
+      justify-content: space-between;
       padding: 16px;
-      transition: all 0.3s ease;
     }
 
     .brand {
@@ -97,7 +93,7 @@
       justify-content: space-between;
       align-items: center;
       margin-bottom: 20px;
-      transition: background 0.2s;
+      transition: background-color 0.2s ease;
     }
 
     .new-chat-btn:hover {
@@ -107,7 +103,6 @@
     .history-title {
       font-size: 0.75rem;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
       color: var(--text-secondary);
       font-weight: 700;
       margin-bottom: 8px;
@@ -126,15 +121,16 @@
       padding: 10px 12px;
       border-radius: 8px;
       font-size: 0.88rem;
-      cursor: pointer;
+      color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      color: var(--text-primary);
+      cursor: pointer;
     }
 
     .history-item:hover {
       background-color: var(--bg-hover);
+      color: var(--text-primary);
     }
 
     .sidebar-footer {
@@ -153,15 +149,14 @@
       border-radius: 8px;
       cursor: pointer;
       font-size: 0.85rem;
-      font-weight: 500;
+      font-weight: 600;
     }
 
-    /* Main Workspace */
     .main {
       flex: 1;
       display: flex;
       flex-direction: column;
-      position: relative;
+      min-width: 0;
     }
 
     .topbar {
@@ -179,21 +174,18 @@
       padding: 8px 14px;
       border-radius: 10px;
       font-weight: 600;
-      font-size: 0.9rem;
-      cursor: pointer;
       outline: none;
     }
 
     .status-pill {
       font-size: 0.78rem;
-      padding: 4px 10px;
+      padding: 4px 12px;
       border-radius: 20px;
       background: rgba(66, 133, 244, 0.15);
       color: #6ea8fe;
       font-weight: 600;
     }
 
-    /* Chat Area */
     .chat-container {
       flex: 1;
       overflow-y: auto;
@@ -211,14 +203,13 @@
       gap: 22px;
     }
 
-    /* Welcome Screen */
     .welcome {
       text-align: center;
-      margin-top: 7vh;
+      margin-top: 6vh;
     }
 
     .welcome h1 {
-      font-size: 2.7rem;
+      font-size: 2.6rem;
       font-weight: 800;
       background: var(--gradient);
       -webkit-background-clip: text;
@@ -228,13 +219,13 @@
 
     .welcome p {
       color: var(--text-secondary);
-      font-size: 1.05rem;
-      margin-bottom: 34px;
+      margin-bottom: 32px;
+      font-size: 1rem;
     }
 
     .cards-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 14px;
       text-align: left;
     }
@@ -245,32 +236,30 @@
       border-radius: 14px;
       padding: 16px;
       cursor: pointer;
-      transition: transform 0.15s, border-color 0.15s;
+      transition: transform 0.15s ease, border-color 0.2s ease;
     }
 
     .card:hover {
-      transform: translateY(-3px);
       border-color: #9b72cb;
+      transform: translateY(-2px);
     }
 
     .card h4 {
-      font-size: 0.95rem;
       margin-bottom: 6px;
+      font-size: 0.98rem;
     }
 
     .card span {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       color: var(--text-secondary);
-      line-height: 1.4;
+      line-height: 1.45;
       display: block;
     }
 
-    /* Chat Bubbles */
     .msg-row {
       display: flex;
       gap: 14px;
       line-height: 1.65;
-      font-size: 0.98rem;
     }
 
     .msg-row.user {
@@ -282,7 +271,7 @@
       padding: 12px 18px;
       border-radius: 18px 18px 4px 18px;
       max-width: 75%;
-      white-space: pre-wrap;
+      word-break: break-word;
     }
 
     .ai-avatar {
@@ -311,37 +300,17 @@
       display: block;
     }
 
-    /* Code Block Styling */
-    pre {
-      background-color: var(--code-bg);
-      color: #f8f8f2;
-      padding: 14px;
-      border-radius: 10px;
-      margin: 12px 0;
-      overflow-x: auto;
-      position: relative;
-      font-family: "Fira Code", Consolas, monospace;
-      font-size: 0.88rem;
+    .demo-badge {
+      display: inline-block;
+      margin-top: 10px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      background: var(--bg-main);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 8px;
     }
 
-    .copy-btn {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(255, 255, 255, 0.15);
-      color: white;
-      border: none;
-      padding: 4px 8px;
-      border-radius: 6px;
-      font-size: 0.75rem;
-      cursor: pointer;
-    }
-
-    .copy-btn:hover {
-      background: rgba(255, 255, 255, 0.3);
-    }
-
-    /* Input Area */
     .input-section {
       padding: 14px 24px 24px;
       display: flex;
@@ -370,18 +339,20 @@
       resize: none;
       outline: none;
       max-height: 160px;
-      line-height: 1.5;
     }
 
     .input-toolbar {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
     .tool-group {
       display: flex;
       gap: 8px;
+      flex-wrap: wrap;
     }
 
     .tool-btn {
@@ -390,13 +361,15 @@
       color: var(--text-secondary);
       padding: 6px 11px;
       border-radius: 8px;
-      font-size: 0.8rem;
+      font-size: 0.82rem;
       cursor: pointer;
+      transition: border-color 0.2s ease, color 0.2s ease;
     }
 
-    .tool-btn:hover {
+    .tool-btn:hover,
+    .tool-btn.active {
+      border-color: #9b72cb;
       color: var(--text-primary);
-      background: var(--bg-hover);
     }
 
     .send-btn {
@@ -407,21 +380,20 @@
       border-radius: 10px;
       font-weight: 700;
       cursor: pointer;
-      transition: opacity 0.2s;
-    }
-
-    .send-btn:hover {
-      opacity: 0.9;
     }
 
     @media (max-width: 768px) {
-      .sidebar { display: none; }
+      .sidebar {
+        display: none;
+      }
+      .welcome h1 {
+        font-size: 2rem;
+      }
     }
   </style>
 </head>
 <body data-theme="dark">
 
-  <!-- Sidebar -->
   <aside class="sidebar">
     <div>
       <div class="brand">
@@ -430,10 +402,12 @@
       </div>
       <button class="new-chat-btn" onclick="startNewChat()">
         <span>+ New Chat</span>
-        <span style="opacity:0.5; font-size:0.8rem;">Ctrl+K</span>
+        <span style="opacity:0.5;">Ctrl+K</span>
       </button>
-      <div class="history-title">Chat History</div>
-      <div class="history-list" id="historyList"></div>
+      <div class="history-title">CHAT HISTORY</div>
+      <div class="history-list" id="historyList">
+        <div class="history-item" onclick="fillPrompt('Krish AI সম্পর্কে বিস্তারিত বলুন।')">Krish Ultimate</div>
+      </div>
     </div>
 
     <div class="sidebar-footer">
@@ -442,15 +416,14 @@
     </div>
   </aside>
 
-  <!-- Main Content -->
   <main class="main">
     <header class="topbar">
       <select class="model-select" id="modelSelect">
-        <option value="gemini">✦ Krish Ultra (Gemini 2.5 Pro)</option>
-        <option value="claude">◈ Krish Sonnet (Claude 4.6)</option>
+        <option value="ultra">✦ Krish Ultra (Gemini 2.5 Pro)</option>
+        <option value="sonnet">◈ Krish Sonnet (Claude 4.6)</option>
         <option value="gpt">⚡ Krish GPT (GPT-4o)</option>
       </select>
-      <span class="status-pill" id="apiStatus">● Ready</span>
+      <span class="status-pill" id="apiStatus">● Demo Ready</span>
     </header>
 
     <div class="chat-container" id="chatContainer">
@@ -460,15 +433,15 @@
           <p>Claude-এর বুদ্ধিমত্তা, ChatGPT-এর গতি এবং Gemini-এর মাল্টিমোডাল শক্তি একসাথে।</p>
 
           <div class="cards-grid">
-            <div class="card" onclick="fillPrompt('Write a Python FastAPI server with authentication.')">
+            <div class="card" onclick="fillPrompt('একটি সুন্দর রেসপন্সিভ ওয়েবসাইটের HTML ও CSS কোড লিখে দিন।')">
               <h4>💻 কোডিং ও ডেভেলপমেন্ট</h4>
               <span>যেকোনো ভাষায় ক্লিন ও প্রোডাকশন-রেডি কোড লিখুন।</span>
             </div>
-            <div class="card" onclick="fillPrompt('Explain Artificial General Intelligence in simple Bengali.')">
+            <div class="card" onclick="fillPrompt('কৃত্রিম বুদ্ধিমত্তা (AI) কীভাবে কাজ করে তা সহজ বাংলায় বুঝিয়ে বলুন।')">
               <h4>🧠 গভীর বিশ্লেষণ</h4>
               <span>জটিল বিষয়গুলো সহজ ভাষায় বুঝে নিন।</span>
             </div>
-            <div class="card" onclick="fillPrompt('Create a 7-day full-stack web development roadmap.')">
+            <div class="card" onclick="fillPrompt('একটি নতুন ওয়েবসাইট লঞ্চ করার ধাপে ধাপে রোডম্যাপ তৈরি করে দিন।')">
               <h4>🚀 প্রজেক্ট প্ল্যানিং</h4>
               <span>ধাপে ধাপে রোডম্যাপ ও স্ট্র্যাটেজি তৈরি করুন।</span>
             </div>
@@ -477,15 +450,19 @@
       </div>
     </div>
 
-    <!-- Input Box -->
     <div class="input-section">
       <div class="input-box">
-        <textarea id="promptInput" rows="1" placeholder="Krish AI-কে যেকোনো প্রশ্ন করুন..." onkeydown="handleEnter(event)" oninput="autoGrow(this)"></textarea>
+        <textarea
+          id="promptInput"
+          rows="1"
+          placeholder="Krish AI-কে যেকোনো প্রশ্ন করুন..."
+          onkeydown="handleEnter(event)"
+          oninput="autoGrow(this)"
+        ></textarea>
         <div class="input-toolbar">
           <div class="tool-group">
-            <button class="tool-btn" onclick="document.getElementById('fileInput').click()">📎 ফাইল যুক্ত করুন</button>
-            <input type="file" id="fileInput" hidden onchange="handleFile(this)" />
-            <button class="tool-btn" onclick="fillPrompt('Search latest tech news: ')">🌐 ওয়েব সার্চ</button>
+            <button class="tool-btn" id="fileBtn" onclick="toggleTool('fileBtn', 'ফাইল যুক্ত করার ডেমো মোড সক্রিয় হয়েছে।')">📎 ফাইল যুক্ত করুন</button>
+            <button class="tool-btn" id="searchBtn" onclick="toggleTool('searchBtn', 'ওয়েব সার্চ ডেমো মোড সক্রিয় হয়েছে।')">🌐 ওয়েব সার্চ</button>
           </div>
           <button class="send-btn" onclick="sendMessage()">Send ↑</button>
         </div>
@@ -498,12 +475,9 @@
     const chatContainer = document.getElementById('chatContainer');
     const welcomeScreen = document.getElementById('welcomeScreen');
     const promptInput = document.getElementById('promptInput');
-    const modelSelect = document.getElementById('modelSelect');
     const historyList = document.getElementById('historyList');
     const apiStatus = document.getElementById('apiStatus');
-
-    // Set to true when running the Python FastAPI backend on port 8000
-    const USE_LIVE_PYTHON_BACKEND = true;
+    const modelSelect = document.getElementById('modelSelect');
 
     function toggleTheme() {
       const body = document.body;
@@ -515,7 +489,7 @@
 
     function autoGrow(el) {
       el.style.height = 'auto';
-      el.style.height = el.scrollHeight + 'px';
+      el.style.height = Math.min(el.scrollHeight, 160) + 'px';
     }
 
     function handleEnter(e) {
@@ -525,108 +499,108 @@
       }
     }
 
+    document.addEventListener('keydown', (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        startNewChat();
+      }
+    });
+
     function fillPrompt(text) {
       promptInput.value = text;
       promptInput.focus();
       autoGrow(promptInput);
     }
 
-    function handleFile(input) {
-      if (input.files && input.files[0]) {
-        fillPrompt(`[Attached File: ${input.files[0].name}] Analyze this file: `);
-      }
-    }
-
     function startNewChat() {
       chatInner.innerHTML = '';
       chatInner.appendChild(welcomeScreen);
       welcomeScreen.style.display = 'block';
-    }
-
-    function formatResponse(text) {
-      // Converts ```code``` blocks into styled <pre> with Copy button
-      let escaped = text.replace(/[&<>]/g, tag => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[tag]));
-      escaped = escaped.replace(/```([\s\S]*?)```/g, (match, code) => {
-        return `<pre><button class="copy-btn" onclick="copyCode(this)">Copy</button><code>${code.trim()}</code></pre>`;
-      });
-      escaped = escaped.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-      return escaped.replace(/\n/g, '<br>');
-    }
-
-    function copyCode(btn) {
-      const code = btn.nextElementSibling.innerText;
-      navigator.clipboard.writeText(code);
-      btn.textContent = 'Copied!';
-      setTimeout(() => btn.textContent = 'Copy', 1500);
-    }
-
-    async function sendMessage() {
-      const text = promptInput.value.trim();
-      if (!text) return;
-
-      if (welcomeScreen) welcomeScreen.style.display = 'none';
-
-      const modelVal = modelSelect.value;
-      const modelLabel = modelSelect.options[modelSelect.selectedIndex].text;
-
-      // 1. Add User Bubble
-      const userRow = document.createElement('div');
-      userRow.className = 'msg-row user';
-      userRow.innerHTML = `<div class="bubble"></div>`;
-      userRow.querySelector('.bubble').textContent = text;
-      chatInner.appendChild(userRow);
-
-      // Add to sidebar history
-      const item = document.createElement('div');
-      item.className = 'history-item';
-      item.textContent = text;
-      historyList.prepend(item);
-
       promptInput.value = '';
       promptInput.style.height = 'auto';
+    }
 
-      // 2. Add AI Bubble
+    function escapeHtml(text) {
+      return text.replace(/[&<>'"]/g, (tag) => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        "'": '&#39;',
+        '"': '&quot;'
+      }[tag]));
+    }
+
+    function getDemoReply(userText, selectedModelName) {
+      const safeText = escapeHtml(userText.trim());
+      return `
+        <strong>Krish AI Preview Response</strong><br>
+        আপনার প্রশ্নটি গ্রহণ করা হয়েছে: "<em>${safeText}</em>"<br><br>
+        এই ওয়েবসাইটটি বর্তমানে <strong>GitHub Pages</strong>-এ স্ট্যাটিক ওয়েবসাইট হিসেবে লাইভ আছে (কোনো ব্যাকএন্ড সার্ভার বা লাইভ API সংযুক্ত নেই)। তাই এটি এখন একটি ডেমো প্রিভিউ হিসেবে কাজ করছে এবং ভিজিটররা কোনো এরর না দেখেই ইন্টারফেসটি পরখ করতে পারবেন।
+        <div><span class="demo-badge">Mode: Static Preview · Model: ${escapeHtml(selectedModelName)}</span></div>
+      `;
+    }
+
+    function toggleTool(btnId, noticeText) {
+      const btn = document.getElementById(btnId);
+      btn.classList.toggle('active');
+      if (welcomeScreen) welcomeScreen.style.display = 'none';
+
       const aiRow = document.createElement('div');
       aiRow.className = 'msg-row ai';
       aiRow.innerHTML = `
         <div class="ai-avatar">K</div>
         <div class="ai-content">
-          <span class="model-tag">${modelLabel}</span>
-          <div class="ai-body">Thinking...</div>
+          <span class="model-tag">✦ Krish AI Preview</span>
+          <div>${escapeHtml(noticeText)} লাইভ ফিচার যুক্ত করতে ভবিষ্যতে ব্যাকএন্ড বা API সংযোগ করা যাবে।</div>
+        </div>
+      `;
+      chatInner.appendChild(aiRow);
+      chatContainer.scrollTop = chatContainer.scrollHeight;
+    }
+
+    function sendMessage() {
+      const text = promptInput.value.trim();
+      if (!text) return;
+
+      if (welcomeScreen) welcomeScreen.style.display = 'none';
+
+      const userRow = document.createElement('div');
+      userRow.className = 'msg-row user';
+      const bubble = document.createElement('div');
+      bubble.className = 'bubble';
+      bubble.textContent = text;
+      userRow.appendChild(bubble);
+      chatInner.appendChild(userRow);
+
+      const historyItem = document.createElement('div');
+      historyItem.className = 'history-item';
+      historyItem.textContent = text;
+      historyItem.onclick = () => fillPrompt(text);
+      historyList.prepend(historyItem);
+
+      promptInput.value = '';
+      promptInput.style.height = 'auto';
+
+      const selectedModelName = modelSelect.options[modelSelect.selectedIndex].text;
+      apiStatus.textContent = '● Replying...';
+
+      const aiRow = document.createElement('div');
+      aiRow.className = 'msg-row ai';
+      aiRow.innerHTML = `
+        <div class="ai-avatar">K</div>
+        <div class="ai-content">
+          <span class="model-tag">${escapeHtml(selectedModelName)}</span>
+          <div class="ai-body">উত্তর তৈরি হচ্ছে...</div>
         </div>
       `;
       chatInner.appendChild(aiRow);
       chatContainer.scrollTop = chatContainer.scrollHeight;
 
-      const aiBody = aiRow.querySelector('.ai-body');
-
-      // 3. Live Python Backend vs Built-in Smart Demo Mode
-      if (USE_LIVE_PYTHON_BACKEND) {
-        try {
-          apiStatus.textContent = '● Generating...';
-          const res = await fetch('http://localhost:8000/api/chat', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ prompt: text, model: modelVal })
-          });
-          const data = await res.json();
-          aiBody.innerHTML = formatResponse(data.reply);
-          apiStatus.textContent = '● Connected';
-        } catch (err) {
-          aiBody.innerHTML = `<span style="color:#d96570;">Backend Error:</span> Python সার্ভারটি চালু নেই। নিচের Python কোডটি রান করুন।`;
-        }
-      } else {
-        // Built-in Demo Reply with Streaming Effect
-        const demoReply = `**Krish AI (${modelLabel})** থেকে উত্তর:\n\nআপনার প্রশ্নটি ছিল: "${text}"\n\nএখানে একটি উদাহরণ কোড দেওয়া হলো:\n\`\`\`python\ndef krish_ai(prompt):\n    return f"Processing: {prompt}"\n\nprint(krish_ai("Hello World"))\n\`\`\`\nআসল Gemini, Claude বা GPT-4o যুক্ত করতে নিচের **server.py** ফাইলটি চালিয়ে উপরের কোডে \`USE_LIVE_PYTHON_BACKEND = true\` করে দিন।`;
-
-        let idx = 0;
-        const timer = setInterval(() => {
-          aiBody.innerHTML = formatResponse(demoReply.slice(0, idx));
-          idx += 6;
-          chatContainer.scrollTop = chatContainer.scrollHeight;
-          if (idx > demoReply.length) clearInterval(timer);
-        }, 15);
-      }
+      setTimeout(() => {
+        aiRow.querySelector('.ai-body').innerHTML = getDemoReply(text, selectedModelName);
+        apiStatus.textContent = '● Demo Ready';
+        chatContainer.scrollTop = chatContainer.scrollHeight;
+      }, 350);
     }
   </script>
 </body>
