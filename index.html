@@ -471,6 +471,7 @@
   </main>
 
   <script>
+    const BACKEND_URL = "https://krish-ai-8ayu.onrender.com";
     const chatInner = document.getElementById('chatInner');
     const chatContainer = document.getElementById('chatContainer');
     const welcomeScreen = document.getElementById('welcomeScreen');
@@ -546,62 +547,73 @@
       if (welcomeScreen) welcomeScreen.style.display = 'none';
 
       const aiRow = document.createElement('div');
-      aiRow.className = 'msg-row ai';
-      aiRow.innerHTML = `
-        <div class="ai-avatar">K</div>
-        <div class="ai-content">
-          <span class="model-tag">✦ Krish AI Preview</span>
-          <div>${escapeHtml(noticeText)} লাইভ ফিচার যুক্ত করতে ভবিষ্যতে ব্যাকএন্ড বা API সংযোগ করা যাবে।</div>
-        </div>
-      `;
-      chatInner.appendChild(aiRow);
-      chatContainer.scrollTop = chatContainer.scrollHeight;
-    }
+      async function sendMessage() {
+  const text = promptInput.value.trim();
+  if (!text) return;
 
-    function sendMessage() {
-      const text = promptInput.value.trim();
-      if (!text) return;
+  if (welcomeScreen) welcomeScreen.style.display = 'none';
 
-      if (welcomeScreen) welcomeScreen.style.display = 'none';
+  const userRow = document.createElement('div');
+  userRow.className = 'msg-row user';
+  const bubble = document.createElement('div');
+  bubble.className = 'bubble';
+  bubble.textContent = text;
+  userRow.appendChild(bubble);
+  chatInner.appendChild(userRow);
 
-      const userRow = document.createElement('div');
-      userRow.className = 'msg-row user';
-      const bubble = document.createElement('div');
-      bubble.className = 'bubble';
-      bubble.textContent = text;
-      userRow.appendChild(bubble);
-      chatInner.appendChild(userRow);
+  const historyItem = document.createElement('div');
+  historyItem.className = 'history-item';
+  historyItem.textContent = text;
+  historyItem.onclick = () => fillPrompt(text);
+  historyList.prepend(historyItem);
 
-      const historyItem = document.createElement('div');
-      historyItem.className = 'history-item';
-      historyItem.textContent = text;
-      historyItem.onclick = () => fillPrompt(text);
-      historyList.prepend(historyItem);
+  promptInput.value = '';
+  promptInput.style.height = 'auto';
 
-      promptInput.value = '';
-      promptInput.style.height = 'auto';
+  const selectedModelValue = modelSelect ? modelSelect.value : 'ultra';
+  const selectedModelName = modelSelect && modelSelect.options[modelSelect.selectedIndex]
+    ? modelSelect.options[modelSelect.selectedIndex].text
+    : '✦ Krish AI';
 
-      const selectedModelName = modelSelect.options[modelSelect.selectedIndex].text;
-      apiStatus.textContent = '● Replying...';
+  if (apiStatus) apiStatus.textContent = '● Thinking...';
 
-      const aiRow = document.createElement('div');
-      aiRow.className = 'msg-row ai';
-      aiRow.innerHTML = `
-        <div class="ai-avatar">K</div>
-        <div class="ai-content">
-          <span class="model-tag">${escapeHtml(selectedModelName)}</span>
-          <div class="ai-body">উত্তর তৈরি হচ্ছে...</div>
-        </div>
-      `;
-      chatInner.appendChild(aiRow);
-      chatContainer.scrollTop = chatContainer.scrollHeight;
+  const aiRow = document.createElement('div');
+  aiRow.className = 'msg-row ai';
+  aiRow.innerHTML = `
+    <div class="ai-avatar">K</div>
+    <div class="ai-content">
+      <span class="model-tag">${escapeHtml(selectedModelName)}</span>
+      <div class="ai-body">উত্তর তৈরি হচ্ছে...</div>
+    </div>
+  `;
+  chatInner.appendChild(aiRow);
+  chatContainer.scrollTop = chatContainer.scrollHeight;
 
-      setTimeout(() => {
-        aiRow.querySelector('.ai-body').innerHTML = getDemoReply(text, selectedModelName);
-        apiStatus.textContent = '● Demo Ready';
-        chatContainer.scrollTop = chatContainer.scrollHeight;
-      }, 350);
-    }
+  const aiBody = aiRow.querySelector('.ai-body');
+
+  try {
+    const res = await fetch(`${BACKEND_URL}/api/chat`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt: text, model: selectedModelValue, mode: 'chat' })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.detail || 'Server Error');
+
+    const safeReply = escapeHtml(data.reply || 'কোনো উত্তর পাওয়া যায়নি।')
+      .replace(/```([\s\S]*?)```/g, (_, code) => `<pre><code>${code.trim()}</code></pre>`)
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\n/g, '<br>');
+
+    aiBody.innerHTML = safeReply;
+    if (apiStatus) apiStatus.textContent = '● Live AI';
+  } catch (err) {
+    if (apiStatus) apiStatus.textContent = '● Error';
+    aiBody.innerHTML = `<span style="color:#d96570;">ত্রুটি:</span> ${escapeHtml(err.message)}`;
+  }
+
+  chatContainer.scrollTop = chatContainer.scrollHeight;
+}
   </script>
 </body>
 </html>
